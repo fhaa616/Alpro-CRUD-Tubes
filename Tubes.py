@@ -47,3 +47,31 @@ def read(data):
         print(f"| {buku[0]:<10} | {buku[1]:<30} | {buku[2]:<22} | {buku[3]:<5} |")
     print("=" * 75)
 
+def update(data):
+    print("\n==================================")
+    print("|          UPDATE BUKU           |")
+    print("==================================")
+    id_buku = input("Masukkan ID Buku yang ingin diupdate: ")
+
+    for buku in data:
+        if buku[0] == id_buku:
+            judul_buku = input("Masukkan Judul Buku baru: ")
+            penulis_buku = input("Masukkan Penulis Buku baru: ")
+
+            while True:
+                try:
+                    tahun_terbit = int(input("Masukkan Tahun Terbit baru: "))
+                    break
+                except (ValueError, ZeroDivisionError):
+                    print("Tahun terbit harus berupa angka dan tidak boleh kosong.")
+
+            buku[1] = judul_buku
+            buku[2] = penulis_buku
+            buku[3] = tahun_terbit
+            print("\n=================================")
+            print("|     Buku berhasil diupdate     |")
+            print("==================================")
+            return
+
+    print("ID Buku tidak ditemukan.")
+
