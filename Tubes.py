@@ -161,3 +161,43 @@ def searching(data):
     else:
         print("Tidak ada buku yang ditemukan dengan kata kunci tersebut.")
 
+def main():
+        while True:
+            print("\n==================================")
+            print("|          PERPUSTAKAAN          |")
+            print("==================================")
+            print("| 1. Tambah Buku                 |")
+            print("| 2. Lihat Daftar Buku           |")
+            print("| 3. Update Buku                 |")
+            print("| 4. Hapus Buku                  |")
+            print("| 5. Urutkan Buku                |")
+            print("| 6. Cari Buku                   |")
+            print("| 7. Keluar                      |")
+            print("==================================")
+    
+            try:
+                pilihan = int(input("Masukkan pilihan (1-7): "))
+            except (ValueError, ZeroDivisionError):
+                print("Pilihan harus berupa angka dan tidak boleh kosong.")
+                continue
+
+            if pilihan == 1:
+                create(perpustakaan)
+            elif pilihan == 2:
+                read(perpustakaan)
+            elif pilihan == 3:
+                update(perpustakaan)
+            elif pilihan == 4:
+                delete(perpustakaan)
+            elif pilihan == 5:
+                sorting(perpustakaan)
+            elif pilihan == 6:
+                searching(perpustakaan)
+            elif pilihan == 7:
+                print("Terima kasih telah menggunakan program ini.")
+                break
+            else:
+                print("Pilihan tidak valid. Silakan pilih antara 1 hingga 7.")
+                continue
+
+            input("\nTekan Enter untuk kembali ke menu utama...")
