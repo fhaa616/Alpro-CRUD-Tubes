@@ -90,3 +90,45 @@ def delete(data):
             return
 
     print("ID Buku tidak ditemukan.")
+
+def sorting(data):
+    print("\n==================================")
+    print("|          URUTKAN BUKU          |")
+    print("==================================")
+
+    if not data:
+        print("Data perpustakaan masing kosong.")
+        return
+    
+    print("\n==================================")
+    print("|    URUTKAN BUKU BERDASARKAN     |")
+    print("==================================")
+    print("|     1. Judul Buku               |")
+    print("|     2. Penulis Buku             |")
+    print("|     3. Tahun Terbit Buku        |")
+    print("==================================")
+
+    try:
+        pilihan = int(input("Masukkan pilihan (1-3): "))
+    except (ValueError, ZeroDivisionError):
+        print("Pilihan harus berupa angka dan tidak boleh kosong.")
+        return
+
+    hasil = data[:]
+
+    jumlah = len(hasil)
+    for i in range(jumlah - 1):
+        for j in range(jumlah - 1 - i):
+            kiri = hasil[j]
+            kanan = hasil[j + 1][pilihan]
+
+            if pilihan != 3:
+                kiri = kiri.lower()
+                kanan = kanan.lower()
+
+            if kiri > kanan:
+                hasil[j], hasil[j + 1] = hasil[j + 1], hasil[j]
+
+            print("\nHasil pengurutan: (dari yang terkecil ke terbesar)")
+            read(hasil)
+
