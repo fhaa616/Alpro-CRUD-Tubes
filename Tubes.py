@@ -75,3 +75,18 @@ def update(data):
 
     print("ID Buku tidak ditemukan.")
 
+def delete(data):
+    print("\n==================================")
+    print("|           HAPUS BUKU           |")
+    print("==================================")
+    id_buku = input("Masukkan ID Buku yang ingin dihapus: ")
+
+    for buku in data:
+        if buku[0] == id_buku:
+            data.remove(buku)
+            print("\n==================================")
+            print("|     Buku berhasil dihapus      |")
+            print("==================================")
+            return
+
+    print("ID Buku tidak ditemukan.")
