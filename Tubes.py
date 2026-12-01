@@ -5,3 +5,30 @@ perpustakaan = [
     ["B004", "Basis Data Relasional", "Siti Rahma", 2017],
     ["B005", "Belajar Machine Learning", "Jane Smith", 2022]
 ]
+
+def create(data):
+    print("\n==================================")
+    print("|          TAMBAH BUKU           |")
+    print("==================================")
+    id_buku = input("Masukkan ID Buku: ")
+
+    for buku in data:
+        if buku[0] == id_buku:
+            print("ID Buku sudah ada.")
+            return
+
+    judul_buku = input("Masukkan Judul Buku: ")
+    penulis_buku = input("Masukkan Penulis Buku: ")
+
+    while True:
+        try:
+            tahun_terbit = int(input("Masukkan Tahun Terbit: "))
+            break
+        except (ValueError, ZeroDivisionError):
+            print("Tahun terbit harus berupa angka dan tidak boleh kosong.")
+
+        buku_baru = [id_buku, judul_buku, penulis_buku, tahun_terbit]
+        data.append(buku_baru)
+        print("\n==================================")
+        print("|    BUKU BERHASIL DITAMBAHKAN   |")
+        print("==================================")
