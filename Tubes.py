@@ -201,3 +201,6 @@ def main():
                 continue
 
             input("\nTekan Enter untuk kembali ke menu utama...")
+
+if  __name__ == "__main__":
+    main()
