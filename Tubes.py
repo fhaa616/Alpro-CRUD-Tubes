@@ -132,3 +132,32 @@ def sorting(data):
             print("\nHasil pengurutan: (dari yang terkecil ke terbesar)")
             read(hasil)
 
+def searching(data):
+    print("\n==================================")
+    print("|           CARI BUKU            |")
+    print("==================================")
+
+    if not data:
+        print("Data perpustakaan masih kosong.")
+        return
+
+    kata_kunci = input("Masukkan kata kunci pencarian: ").strip().lower()
+    
+    if kata_kunci == "":
+        print("Kata kunci pencarian tidak boleh kosong.")
+        return
+
+    hasil = []
+
+    for buku in data:
+        if (kata_kunci in buku[0].lower()
+            or kata_kunci in buku[1].lower()
+            or kata_kunci in buku[2].lower()):
+            hasil.append(buku)
+
+    if len(hasil) > 0:
+        print(f"\nDitemukan {len(hasil)} buku:")
+        read(hasil)
+    else:
+        print("Tidak ada buku yang ditemukan dengan kata kunci tersebut.")
+
