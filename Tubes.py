@@ -32,3 +32,18 @@ def create(data):
         print("\n==================================")
         print("|    BUKU BERHASIL DITAMBAHKAN   |")
         print("==================================")
+
+def read(data):
+    if not data:
+        print("\n==================================")
+        print("|       TIDAK ADA BUKU           |")
+        print("==================================")
+
+    print("=" * 74)
+    print(f"| {'ID Buku':<10} | {'Judul Buku':<30} | {'Penulis':<22} | {'Tahun Terbit':<5} |")
+    print("=" * 75)
+
+    for buku in data:
+        print(f"| {buku[0]:<10} | {buku[1]:<30} | {buku[2]:<22} | {buku[3]:<5} |")
+    print("=" * 75)
+
